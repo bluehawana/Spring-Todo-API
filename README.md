@@ -1,35 +1,37 @@
-# Projekt - Search
+# Todo API
 
-## Förutsättningar
+A CRUD REST API for todo items built with Spring Boot, Spring Data JPA and an in-memory H2 database. Built as a course assignment (Java/Spring course, 2024, week 2).
 
-Att ni installerat relevanta programvaror och verktyg som används i kursen.
+## Tech stack
 
-## Kravspecifikation
+- Java 21, Spring Boot 3.2 (Spring Web, Spring Data JPA)
+- H2 in-memory database with the H2 console enabled
+- Maven (wrapper included)
 
-För att projektet ska bli godkänt ska följande krav i filen [requirements.md](requirements.md)
-vara uppfyllda.
+## Endpoints
 
-## Rättning
+A todo has an `id`, a `title` and a `completed` flag.
 
-- Rättning kommer ske automatiskt i pipelinen.
-- Ni ska lämna in en inlämningsrapport i en markdown fil som
-  heter [`personal_reflections.md`](documentation/personal_reflections.md) i mappen `documentation/answers`.
+| Method | Path | Description |
+| --- | --- | --- |
+| GET | `/api/todos` | List all todos |
+| GET | `/api/todos/{id}` | Get one todo |
+| POST | `/api/todos` | Create a todo |
+| PUT | `/api/todos/{id}` | Update a todo |
+| DELETE | `/api/todos/{id}` | Delete a todo |
 
-## Sista inlämningstid
+## How to run
 
-Lämna in uppgiften senast den `2024-02-26` kl. `23:59:59`.
+```bash
+./mvnw spring-boot:run
+```
 
-* Ni kan göra färdigt er uppgift efter deadline men ni hamnar sist i prioritering med att rättas.
-* Om ni inte lämnar in något alls får ni IG på er inlämning.
-* Om ni inte lämnar in i tid är högsta möjliga betyg G.
-* Inlämningar ska ske via SchoolHub´s plattform på [gitlab.dsve.se](https://gitlab.dsve.se/)
+The server listens on port 8090. The H2 console is at `http://localhost:8090/h2-console` (JDBC URL `jdbc:h2:mem:testdb`). Data is lost on restart.
 
-## Frågor
+## Notes
 
-Återkom till utbildaren via Google Meet/Teams/Discord eller maila mig på `marmed02@gafe.molndal.se`.
+The assignment brief is in [requirements.md](requirements.md) (Swedish), and the submission report is in [documentation/personal_reflections.md](documentation/personal_reflections.md).
 
-_OBS! Är det frågor som fler än du själv har nytta av att få svar på, använd er av Discord kanalen för frågor och svar._
+## Licence
 
-## Licens
-
-Licensen finns i filen [LICENSE.md](LICENSE).
+See [LICENSE](LICENSE).
